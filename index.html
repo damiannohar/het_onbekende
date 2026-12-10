@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Het Onbekende</title>
+<meta name="claude:search" content="Speel-app voor een outdoor escape-avontuur door Scheveningen en Den Haag. Teams volgen met hun locatie een route van zes stops en lossen per stop een code, raadsel, foto-opdracht of teamchallenge op om letters te verzamelen voor het eindcodewoord. Met verhaal, timer, punten, hints en een spelleiderpaneel, in een zee- en vuurtorenstijl.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a team game, tense and playful, read on a phone outdoors
+   IDEA a mission dossier from a lighthouse keeper: a route of stations along the coast to the city
+   PICTURE a dusk scene of sea, pier with ferris wheel and a lighthouse beam; then the route line of six stops
+   COLOUR sand ground, deep sea teal, lifebuoy orange accent; night is the same at dark tide
+   TYPE Archivo Black for titles and letters, DM Sans for text
+   LAYOUT laptop: route left, active mission right; phone: scene, status, mission, route */
+:root{color-scheme:light dark;--bg:light-dark(#faf6ee,#071a1e);--ink:light-dark(#10262b,#e8f1ef);--mut:light-dark(#4d6468,#9fb7b9);--sea:light-dark(#0b5563,#3fb4c3);--sea2:light-dark(#dcebea,#0f3138);--acc:light-dark(#e8431f,#ff6a45);--card:light-dark(#ffffff,#0d262b);--line:light-dark(#d8d0bf,#1f4248);--ok:light-dark(#1d7a4f,#4fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--sea);background:var(--sea);color:#fff;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--sea)}
+.btn.hot{background:var(--acc);border-color:var(--acc)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text]{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:relative;height:clamp(150px,24vw,230px);background:#0b3440;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.beam{transform-origin:640px 92px;animation:sweep 6s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+</style>
+<header class="scene" aria-hidden="true">
+<svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMax slice">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2f45"/><stop offset="1" stop-color="#e0855a"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145868"/><stop offset="1" stop-color="#082c35"/></linearGradient>
+<linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="800" height="230" fill="url(#sky)"/>
+<circle cx="120" cy="58" r="18" fill="#fbe7c6" opacity=".9"/>
+<polygon class="beam" points="640,92 160,40 160,150" fill="url(#bm)" opacity=".55"/>
+<path d="M0 150 Q200 140 400 150 T800 148 V230 H0Z" fill="url(#sea)"/>
+<g fill="#06242c">
+<rect x="150" y="128" width="300" height="7" rx="2"/>
+<g id="pyl"><rect x="160" y="135" width="4" height="24"/></g>
+<use href="#pyl" x="40"/><use href="#pyl" x="80"/><use href="#pyl" x="120"/><use href="#pyl" x="160"/><use href="#pyl" x="200"/><use href="#pyl" x="240"/><use href="#pyl" x="280"/>
+<rect x="420" y="112" width="70" height="18" rx="3"/>
+<circle cx="380" cy="88" r="36" fill="none" stroke="#06242c" stroke-width="3"/>
+<path d="M380 52V124M344 88H416M355 63L405 113M405 63L355 113" stroke="#06242c" stroke-width="1.6"/>
+<path d="M372 128L380 88L388 128Z"/>
+</g>
+<g>
+<path d="M628 160L634 92H646L652 160Z" fill="#f4efe6"/>
+<path d="M640 92H646L652 160H640Z" fill="#c9c1b3"/>
+<rect x="631" y="108" width="18" height="8" fill="#e8431f"/><rect x="629" y="132" width="22" height="8" fill="#e8431f"/>
+<rect x="633" y="80" width="14" height="12" fill="#ffe9a8"/><path d="M630 80L640 70L650 80Z" fill="#06242c"/>
+<path d="M600 162Q640 150 690 162V170H600Z" fill="#06242c"/>
+</g>
+<g fill="none" stroke="#5fb3c2" stroke-opacity=".35" stroke-width="2">
+<path d="M0 180Q40 172 80 180T160 180T240 180T320 180T400 180T480 180T560 180T640 180T720 180T800 180"/>
+<path d="M0 205Q40 197 80 205T160 205T240 205T320 205T400 205T480 205T560 205T640 205T720 205T800 205"/>
+</g>
+</svg>
+</header>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding:18px max(4vw,16px) 14px;border-bottom:1px solid var(--line)}
+.bar h1{font-size:clamp(32px,6vw,48px);color:var(--sea)}
+.bar p{margin:2px 0 0;color:var(--mut)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 14px;min-width:92px}
+.stat b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:24px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+.stat.warn b{color:var(--acc)}
+</style>
+<section class="bar">
+<div><h1>Het Onbekende</h1><p id="sub">Outdoor escape-avontuur door Scheveningen en Den Haag</p></div>
+<div class="stats">
+<div class="stat" id="stTime"><span>Tijd over</span><b id="clock">90:00</b></div>
+<div class="stat"><span>Punten</span><b id="score">0</b></div>
+<div class="stat"><span>Letters</span><b id="lcount">0/6</b></div>
+</div>
+</section>
+
+<style>
+.app{display:grid;gap:clamp(18px,3vw,36px);padding:clamp(18px,3vw,36px) max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+@media(min-width:900px){.app{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start}.route{position:sticky;top:16px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px)}
+.route h2,.panel h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}
+.route ol{list-style:none;margin:0;padding:0;position:relative}
+.route ol::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:6px;border-radius:3px;background:var(--sea2)}
+.st{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0}
+.dot{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;background:var(--bg);border:3px solid var(--line);color:var(--mut);position:relative}
+.st.done .dot{background:var(--sea);border-color:var(--sea);color:#fff}
+.st.now .dot{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
+.st b{display:block;line-height:1.2}
+.st small{color:var(--mut);font-size:13px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--sea2);color:var(--ink);white-space:nowrap}
+.st.lock{opacity:.6}
+.inv{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tile{width:46px;height:54px;border-radius:10px;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:26px;background:var(--sea2);color:var(--mut);border:2px dashed var(--line)}
+.tile.got{background:var(--acc);color:#fff;border:2px solid var(--acc);animation:pop .4s}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+</style>
+<main class="app">
+<section class="route" aria-label="Route">
+<h2>Jullie route</h2>
+<ol id="stops"></ol>
+<p style="margin:16px 0 0;color:var(--mut);font-size:15px">Gevonden letters</p>
+<div class="inv" id="inv"></div>
+</section>
+
+<style>
+.kick{color:var(--acc);font-weight:700;margin:0 0 6px}
+.story{font-size:17px;border-left:4px solid var(--sea);padding:4px 0 4px 14px;margin:14px 0}
+.task{background:var(--sea2);border-radius:14px;padding:16px;margin:16px 0}
+.task h3{font-size:20px;margin-bottom:6px}
+.code{font-family:"Archivo Black",sans-serif;font-size:clamp(24px,5vw,34px);letter-spacing:.08em;color:var(--sea);overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.row input{flex:1 1 200px}
+.msg{min-height:24px;margin-top:10px;font-weight:600}
+.msg.no{color:var(--acc)}.msg.yes{color:var(--ok)}
+.hint{margin-top:10px;color:var(--mut);font-size:15px}
+.photo{margin-top:12px;border-radius:12px;max-height:280px;object-fit:cover;width:100%}
+.file{display:inline-flex;align-items:center;justify-content:center}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.timer{font-family:"Archivo Black",sans-serif;font-size:64px;color:var(--acc);font-variant-numeric:tabular-nums;line-height:1}
+.reveal{text-align:center;padding:10px 0}
+.reveal .tile{margin:12px auto;width:80px;height:92px;font-size:46px}
+.end .big{font-size:clamp(48px,10vw,80px);color:var(--acc)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:18px 0}
+.sum div{background:var(--sea2);border-radius:12px;padding:10px 14px}
+.sum b{display:block;font-family:"Archivo Black",sans-serif;font-size:26px;font-weight:400}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ans{width:100%;border-collapse:collapse;font-size:15px}
+.ans td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.gps{margin:12px 0 0;font-size:17px}.dist{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;color:var(--acc);white-space:nowrap}a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.sample{font-size:13px;color:var(--mut);margin-top:14px}
+</style>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<script>
+{
+const STOPS=[
+ {lat:52.1148,lng:4.2810,r:150,name:"De Pier",area:"Scheveningen",type:"Code",letter:"A",
+  dir:"Startpunt: de ingang van De Pier aan de boulevard.",
+  story:"Op de Pier vond een visser vanochtend een verzegelde envelop, gericht aan ‘het team dat durft’. Afzender: De Cartograaf. Binnenin zit één regel in geheimschrift.",
+  task:"Ontcijfer het woord. Schuif elke letter 3 plaatsen terug in het alfabet (D wordt A).",
+  show:"QRRUG",ans:["noord"],hint:"Q wordt N, R wordt O. Welke windrichting?"},
+ {lat:52.11328,lng:4.28181,r:120,name:"Kurhaus",area:"Scheveningen",type:"Slot",letter:"M",
+  dir:"Loop over de boulevard naar het Kurhaus.",
+  story:"‘Noord’ leidde jullie naar het grote witte hotel. Achter een bankje hangt een hangslot met drie cijferwieltjes en een briefje.",
+  task:"De cijfers samen zijn 13. Het eerste cijfer is het dubbele van het laatste. Het middelste is één meer dan het laatste. Wat is de code?",
+  show:"_ _ _",ans:["643"],hint:"Noem het laatste cijfer x. Dan geldt 2x + (x+1) + x = 13."},
+ {lat:52.10435,lng:4.26900,r:120,name:"Vuurtoren",area:"Scheveningen",type:"Foto",letter:"S",
+  dir:"Ga richting de vuurtoren van Scheveningen.",
+  story:"In het slot zat een oude foto van de vuurtoren met op de achterkant: ‘Laat zien dat jullie het licht kunnen dragen.’",
+  task:"Maak een teamfoto waarop jullie met z’n allen samen een vuurtoren nabootsen. Hoe creatiever, hoe beter. Upload de foto om de letter te krijgen."},
+ {lat:52.08663,lng:4.29578,r:150,name:"Vredespaleis",area:"Den Haag",type:"Raadsel",letter:"O",
+  dir:"Reis met tram of te voet naar het Vredespaleis.",
+  story:"Bij het hek van het Vredespaleis wacht de volgende aanwijzing, gekrast in een steen.",
+  task:"‘Hoe meer je ervan neemt, hoe meer je er achterlaat.’ Wat ben ik?",
+  show:"?",ans:["voetstappen","voetstap","stappen"],hint:"Kijk eens naar de grond achter jullie."},
+ {lat:52.08083,lng:4.30611,r:120,name:"Paleis Noordeinde",area:"Den Haag",type:"Teamchallenge",letter:"K",
+  dir:"Wandel door naar Paleis Noordeinde.",
+  story:"De Cartograaf test jullie teamgeest. Alleen een team dat als één geheel denkt, mag verder.",
+  task:"Noem binnen 60 seconden samen 10 dingen die je aan zee vindt. Verboden woorden: zand en water. Iedereen moet minstens één ding noemen.",sec:60},
+ {lat:52.08022,lng:4.31177,r:150,name:"Binnenhof",area:"Den Haag",type:"Code",letter:"P",
+  dir:"Laatste stop: de Hofvijver bij het Binnenhof.",
+  story:"Aan de rand van de vijver ligt een kistje met een getallenrij. Dit is de laatste sleutel van De Cartograaf.",
+  task:"Elk getal is een letter (A=1, B=2 …). Welk woord staat er?",
+  show:"8 · 15 · 6",ans:["hof"],hint:"De 8e letter van het alfabet is H."}
+];
+// INSTELLINGEN: pas hier de pincode, de tijd en per stop de coördinaten (lat/lng) en straal r (meter) aan.
+const WORD="kompas",LIMIT=90*60,PIN="2026";
+let pos=null,geoErr="",geoW=null;
+let S,tick,cd=null,photoURL={};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
+const fresh=()=>({team:"",view:"start",cur:0,arrived:false,done:[],score:0,hints:[],wrong:{},start:0,end:0,resetArm:false,geoOff:false,admin:false});
+function save(){try{localStorage.setItem("onbekende",JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem("onbekende"))}catch(e){return null}}
+function left(){if(!S.start)return LIMIT;return LIMIT-Math.floor(((S.end||Date.now())-S.start)/1000)}
+function fmt(s){const n=Math.abs(s);return(s<0?"-":"")+Math.floor(n/60)+":"+String(n%60).padStart(2,"0")}
+function head(){
+ const l=left();$("clock").textContent=l<0?"Tijd om":fmt(l);
+ $("stTime").classList.toggle("warn",l<600);
+ $("score").textContent=S.score;$("lcount").textContent=S.done.length+"/6";
+ $("sub").textContent=S.team?"Team "+S.team+" · Scheveningen en Den Haag":"Outdoor escape-avontuur door Scheveningen en Den Haag";
+}
+function dist(a,b,c,d){const R=6371000,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,q=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(q)))}
+function startGeo(){if(geoW!==null)return;if(!("geolocation" in navigator)){geoErr="Dit toestel ondersteunt geen locatie.";return}
+ try{geoW=navigator.geolocation.watchPosition(p=>{pos=p.coords;geoErr="";if(S.view==="stop"&&!S.arrived)panel()},e=>{geoErr=e.code===1?"Locatie is geweigerd of geblokkeerd.":"Locatie is nu niet beschikbaar.";if(S.view==="stop"&&!S.arrived)panel()},{enableHighAccuracy:true,maximumAge:5000,timeout:20000})}catch(e){geoErr="Locatie is hier geblokkeerd."}}
+function near(s){if(S.geoOff||geoErr)return{ok:true};if(!pos)return{ok:false,wait:true};const d=dist(pos.latitude,pos.longitude,s.lat,s.lng),acc=Math.round(pos.accuracy||0);return{ok:d<=s.r+Math.min(acc,50),d,acc}}
+function route(){
+ $("stops").innerHTML=STOPS.map((s,i)=>{
+  const st=S.done.includes(i)?"done":(i===S.cur&&S.view!=="start"&&S.view!=="end"&&S.view!=="final")?"now":i>S.cur?"lock":"";
+  return `<li class="st ${st}"><span class="dot">${S.done.includes(i)?s.letter:i+1}</span><div><b>${s.name}</b><small>${s.area}</small></div><span class="tag">${s.type}</span></li>`}).join("");
+ $("inv").innerHTML=STOPS.map((s,i)=>`<span class="tile ${S.done.includes(i)?"got":""}">${S.done.includes(i)?s.letter:"?"}</span>`).join("");
+}
+function admin(){
+ if(!S.admin)return `<details><summary>Spelleider</summary><div class="row"><input type="text" id="pin" inputmode="numeric" autocomplete="off" aria-label="Pincode spelleider" placeholder="Pincode"><button class="btn alt" data-a="pin">Openen</button></div><div class="msg no" id="pm"></div></details>`;
+ return `<details open><summary>Spelleider</summary>
+ <div class="row"><button class="btn alt" data-a="geo">${S.geoOff?"Locatiecheck aanzetten":"Locatiecheck uitzetten"}</button>${S.view==="stop"&&!S.arrived?`<button class="btn alt" data-a="arrive">Stop ontgrendelen</button>`:""}<button class="btn alt" data-a="lock">Sluiten</button></div>
+ <table class="ans"><tbody>${STOPS.map((s,i)=>`<tr><td>${i+1}. ${s.name}</td><td>${s.ans?esc(s.ans[0].toUpperCase()):s.type==="Foto"?"Foto uploaden":"Spelleider beoordeelt"}</td><td>${s.letter}</td></tr>`).join("")}
+ <tr><td>Eindcode</td><td>KOMPAS</td><td></td></tr></tbody></table>
+ <div class="row"><button class="btn alt" data-a="reset">${S.resetArm?"Zeker weten? Klik nogmaals":"Spel resetten"}</button></div>
+ <p class="sample">Punten: opdracht goed +100, fout antwoord −10, hint −30, challenge mislukt +40, eindcode +200 plus 2 per resterende minuut.</p></details>`;
+}
+function panel(){
+ const p=$("panel");
+ if(S.view==="start"){
+  p.innerHTML=`<p class="kick">Missie-dossier</p><h2>De envelop van De Cartograaf</h2>
+  <p class="story">Iemand die zichzelf De Cartograaf noemt, heeft in Scheveningen en Den Haag zes aanwijzingen verstopt. Elke aanwijzing levert één letter op. Samen vormen ze het codewoord dat het mysterie oplost. Jullie hebben 90 minuten.</p>
+  <div class="task"><h3>Zo werkt het</h3>Volg de route van stop naar stop. De app gebruikt jullie locatie: pas als jullie bij een stop zijn, gaat de opdracht open. Sta locatietoegang toe als je browser erom vraagt. Los dan de puzzel, code, foto-opdracht of teamchallenge op. Vastgelopen? Een hint kost 30 punten.</div>
+  <label for="team" style="font-weight:700">Teamnaam</label>
+  <div class="row"><input type="text" id="team" maxlength="30" value="${esc(S.team)}" placeholder="Bijvoorbeeld De Strandjutters"><button class="btn hot" data-a="go">Start de missie</button></div>
+  <div class="msg no" id="m"></div>${admin()}`;return}
+ if(S.view==="end"){
+  const t=Math.floor((S.end-S.start)/1000);
+  p.innerHTML=`<div class="end"><p class="kick">Mysterie opgelost</p><h2 class="big">KOMPAS</h2>
+  <p class="story">Het kompas van De Cartograaf wijst niet naar het noorden, maar naar elkaar. Jullie hebben de stad doorkruist, codes gekraakt en als team de weg gevonden. Missie geslaagd, team ${esc(S.team)}!</p>
+  <div class="sum"><div><span>Eindscore</span><b>${S.score}</b></div><div><span>Tijd</span><b>${fmt(t)}</b></div><div><span>Hints gebruikt</span><b>${S.hints.length}</b></div></div>
+  <button class="btn" data-a="again">Nieuw team starten</button></div>${admin()}`;return}
+ if(S.view==="final"){
+  p.innerHTML=`<p class="kick">Laatste deur</p><h2>Het codewoord</h2>
+  <p class="story">Jullie hebben alle zes letters. Maar De Cartograaf heeft ze door elkaar gegooid. Wat wijst je altijd de weg, ook als je verdwaald bent?</p>
+  <div class="task"><div class="code">${STOPS.map(s=>s.letter).join(" ")}</div>
+  <div class="row"><input type="text" id="in" autocomplete="off" aria-label="Codewoord"><button class="btn hot" data-a="final">Open de deur</button></div><div class="msg" id="m"></div></div>${admin()}`;return}
+ const s=STOPS[S.cur],i=S.cur;
+ let body;
+ if(!S.arrived){
+  const n=near(s),url=`https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=walking`;
+  const info=S.geoOff?"Locatiecheck staat uit. Druk op ‘We zijn er’ als jullie aankomen.":geoErr?geoErr+" Jullie kunnen zonder locatie verder spelen.":n.wait?"Locatie zoeken…":n.ok?"Jullie zijn op de plek!":`Nog <b class="dist">${n.d>=1000?(n.d/1000).toFixed(1).replace(".",",")+" km":n.d+" m"}</b> tot ${s.name}`;
+  body=`<div class="task"><h3>Onderweg</h3>${s.dir}<p class="gps">${info}${n.acc?` <small>(GPS ±${n.acc} m)</small>`:""}</p>
+  <div class="row"><a class="btn alt" href="${url}" target="_blank" rel="noopener">Route in Google Maps</a></div></div>
+  <button class="btn hot" data-a="arrive" ${n.ok?"":"disabled"}>${n.ok?"We zijn er":"Kom dichterbij om te ontgrendelen"}</button>`;
+ }else if(S.view==="got"){
+  body=`<div class="reveal"><p class="kick">Aanwijzing gevonden</p><span class="tile got">${s.letter}</span><p>Deze letter is toegevoegd aan jullie verzameling.</p>
+  <button class="btn hot" data-a="next">${i<5?"Op naar "+STOPS[i+1].name:"Naar het codewoord"}</button></div>`;
+ }else if(s.type==="Foto"){
+  body=`<div class="task"><h3>Foto-opdracht</h3>${s.task}
+  <div class="row"><label class="btn file" for="ph">Foto kiezen of maken<input type="file" id="ph" accept="image/*" capture="environment"></label></div>
+  ${photoURL[i]?`<img class="photo" src="${photoURL[i]}" alt="Teamfoto">`:""}
+  <div class="row">${photoURL[i]?`<button class="btn hot" data-a="photo">Foto inleveren</button>`:""}</div></div>`;
+ }else if(s.type==="Teamchallenge"){
+  body=`<div class="task"><h3>Teamchallenge</h3>${s.task}
+  <div class="timer" id="cd">${cd===null?s.sec:cd}</div>
+  <div class="row">${cd===null?`<button class="btn hot" data-a="cd">Start de 60 seconden</button>`:`<button class="btn" data-a="win">Gelukt</button><button class="btn alt" data-a="fail">Niet gelukt</button>`}</div>
+  <p class="hint">Bij twijfel beslist de spelleider.</p></div>`;
+ }else{
+  body=`<div class="task"><h3>${s.type}</h3>${s.task}<div class="code" style="margin-top:10px">${s.show}</div>
+  <div class="row"><input type="text" id="in" autocomplete="off" aria-label="Antwoord"><button class="btn hot" data-a="check">Controleer</button></div>
+  <div class="msg" id="m"></div>
+  ${S.hints.includes(i)?`<p class="hint">Hint: ${s.hint}</p>`:`<button class="btn alt" data-a="hint" style="margin-top:6px">Hint (−30 punten)</button>`}</div>`;
+ }
+ p.innerHTML=`<p class="kick">Stop ${i+1} van 6 · ${s.area}</p><h2>${s.name}</h2>${S.arrived&&S.view!=="got"?`<p class="story">${s.story}</p>`:""}${body}${admin()}`;
+}
+function draw(){head();route();panel();save()}
+function solve(pts){S.score+=pts;S.done.push(S.cur);S.view="got";draw()}
+function msg(t,ok){const m=$("m");if(m){m.textContent=t;m.className="msg "+(ok?"yes":"no")}}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+ if(a!=="reset")S.resetArm=false;
+ if(a==="go"){const t=$("team").value.trim();if(!t){msg("Vul eerst een teamnaam in.");return}S.team=t;S.view="stop";S.start=Date.now();startGeo();draw()}
+ else if(a==="arrive"){S.arrived=true;draw()}
+ else if(a==="pin"){if($("pin").value.trim()===PIN){S.admin=true;panel()}else{const m=$("pm");if(m)m.textContent="Onjuiste pincode."}}
+ else if(a==="lock"){S.admin=false;panel()}
+ else if(a==="geo"){S.geoOff=!S.geoOff;draw()}
+ else if(a==="check"){const v=norm($("in").value),s=STOPS[S.cur];if(!v)return;
+  if(s.ans.includes(v))solve(100);else{S.score=Math.max(0,S.score-10);S.wrong[S.cur]=(S.wrong[S.cur]||0)+1;head();save();msg("Helaas, dat klopt niet. Probeer opnieuw.")}}
+ else if(a==="hint"){S.hints.push(S.cur);S.score=Math.max(0,S.score-30);draw()}
+ else if(a==="photo")solve(100);
+ else if(a==="cd"){cd=60;panel();const iv=setInterval(()=>{cd--;const el=$("cd");if(el)el.textContent=Math.max(cd,0);if(cd<=0)clearInterval(iv)},1000)}
+ else if(a==="win"){cd=null;solve(100)}
+ else if(a==="fail"){cd=null;solve(40)}
+ else if(a==="next"){if(S.cur<5){S.cur++;S.arrived=false;S.view="stop"}else S.view="final";draw()}
+ else if(a==="final"){const v=norm($("in").value);if(v===WORD){S.end=Date.now();S.score+=200+Math.max(0,Math.floor(left()/60))*2;S.view="end";draw()}else{S.score=Math.max(0,S.score-10);head();save();msg("De deur blijft dicht. Probeer een ander woord.")}}
+ else if(a==="again"){S=fresh();photoURL={};cd=null;draw()}
+ else if(a==="reset"){if(S.resetArm){S=fresh();photoURL={};cd=null;draw()}else{S.resetArm=true;panel()}}
+});
+document.addEventListener("change",e=>{if(e.target.id==="ph"&&e.target.files[0]){photoURL[S.cur]=URL.createObjectURL(e.target.files[0]);panel()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"){const b=e.target.parentElement.querySelector("[data-a]");if(b)b.click()}});
+function start(d){S=Object.assign(fresh(),load()||{},d&&d.view?d:{});S.resetArm=false;S.admin=false;if(S.view!=="start"&&S.view!=="end")startGeo();if(S.view==="got"&&!S.done.includes(S.cur))S.view="stop";draw();tick=setInterval(head,1000)}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
